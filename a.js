@@ -1,6 +1,6 @@
 /*! Единая аналитика для сайтов s11158. Подключение:
     <script defer src="https://tlnt.ae/a.js" data-ym="12345678" data-ga="G-XXXXXXXXXX"></script>
-    Необязательные атрибуты: data-tmr, data-vk, data-meta, data-name.
+    Необязательные атрибуты: data-tmr, data-vk, data-meta, data-clarity, data-name.
     Пустой или отсутствующий атрибут просто не подключается. */
 (function () {
   var s = document.currentScript || (function () {
@@ -16,6 +16,7 @@
     tmr: (s.getAttribute('data-tmr') || '').trim(),
     vk: (s.getAttribute('data-vk') || '').trim(),
     meta: (s.getAttribute('data-meta') || '').trim(),
+    clarity: (s.getAttribute('data-clarity') || ({'tlnt.ae': 'zq2aoub2kl', 'www.tlnt.ae': 'zq2aoub2kl'})[location.hostname] || '').trim(),
     name: (s.getAttribute('data-name') || location.hostname).trim()
   };
 
@@ -35,6 +36,15 @@
     var ns = document.createElement('noscript');
     ns.innerHTML = '<div><img src="https://mc.yandex.ru/watch/' + cfg.ym + '" style="position:absolute;left:-9999px" alt=""></div>';
     (document.body || document.documentElement).appendChild(ns);
+  }
+
+  // ---- Microsoft Clarity: записи визитов и тепловые карты ----
+  if (cfg.clarity && !window.clarity) {
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', cfg.clarity);
   }
 
   // ---- Google Analytics 4 ----
