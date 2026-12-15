@@ -13,6 +13,7 @@
 - 10,000+ specialist profiles in our UAE talent database. / Более 10 000 профилей специалистов в нашей базе по ОАЭ.
 - 150+ free hiring guides and the Dubai Salary Index 2026 (46 roles): https://tlnt.ae/en/salary-index-2026/
 - Fixed fee per role agreed before the search; 10% upfront, the rest after the employee starts; free replacement within 1 month.
+- Official Kommo Partner in the UAE (Kommo Certificate of Partnership No. 29081563, Official Territory Partner, December 2026): https://tlnt.ae/en/consulting/kommo/
 - Certified amoCRM partner (amoSTART): https://www.amocrm.ru/partners/cabinet/certificate/0dNSIZL
 - Office: 152, The One Tower, 943 Sheikh Zayed Road, Barsha Heights (TECOM), Dubai. Open every day 08:00-21:30. Russian and English.
 - Contact: WhatsApp +971 50 985 1420, cv@tlnt.ae
@@ -38,6 +39,7 @@
 - [Бизнес-консалтинг (RU)](https://tlnt.ae/consulting/): внедрение amoCRM и Zoho CRM, ИИ-бот для WhatsApp, Instagram и Telegram с рассылками, конкурентный анализ и стратегия, сертификат партнёра amoCRM
 - [Business consulting (EN)](https://tlnt.ae/en/consulting/): amoCRM (Kommo) and Zoho CRM implementation, AI chatbot for WhatsApp, Instagram and Telegram with broadcasts, competitor analysis and strategy, amoCRM partner certificate
 - [Внедрение amoCRM (RU)](https://tlnt.ae/consulting/amocrm/) / [amoCRM (Kommo) implementation (EN)](https://tlnt.ae/en/consulting/amocrm/): воронки, мессенджеры в одном окне, Salesbot, перенос базы, обучение, сопровождение; официальный партнёр amoCRM
+- [Внедрение Kommo (RU)](https://tlnt.ae/consulting/kommo/) / [Kommo CRM in Dubai (EN)](https://tlnt.ae/en/consulting/kommo/): официальный партнёр Kommo в ОАЭ, сертификат 29081563; WhatsApp, Instagram, TikTok и Telegram в одном окне, Salesbot, перенос базы, обучение, поддержка
 - [Внедрение Zoho CRM (RU)](https://tlnt.ae/consulting/zoho-crm/) / [Zoho CRM implementation (EN)](https://tlnt.ae/en/consulting/zoho-crm/): модули, Blueprint, автоматизации, интеграции с WhatsApp, сайтом и Zoho Books, перенос данных
 - [ИИ-бот и рассылки (RU)](https://tlnt.ae/consulting/ai-bot/) / [AI chatbot and broadcasts (EN)](https://tlnt.ae/en/consulting/ai-bot/): бот отвечает 24/7 по базе знаний бизнеса, записывает, передаёт сложное человеку, пишет первым по одобренным шаблонам WhatsApp Business API тем, кто дал согласие
 - [Конкурентный анализ (RU)](https://tlnt.ae/consulting/competitor-analysis/) / [Competitor analysis (EN)](https://tlnt.ae/en/consulting/competitor-analysis/): тайный покупатель, цены, отзывы, реклама и контент конкурентов, позиционирование и план на 90 дней
