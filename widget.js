@@ -47,13 +47,33 @@
   var TG_URL = "https://t.me/+" + PHONE;
   var WORKER = "https://tlnt-lead-bot.b3gg.workers.dev";
 
-  // ---- source attribution (?from= / utm_source), persisted per session ----
-  var SRC = "";
+  // ---- source attribution: explicit ?from= / utm_source for this session, else the FIRST touch
+  // (external referrer or "direct" + landing page), kept 90 days in localStorage (18.12.2026)
+  var SRC = "", LAND = "";
+  function srcName(h) {
+    h = (h || "").toLowerCase().replace(/^www\./, "");
+    var m = [[/(^|\.)(chatgpt\.com|openai\.com)$/, "chatgpt.com"], [/perplexity\.ai$/, "perplexity.ai"], [/claude\.ai$/, "claude.ai"],
+      [/gemini\.google\.com$/, "gemini"], [/copilot\.microsoft\.com$/, "copilot"], [/deepseek\.com$/, "deepseek"],
+      [/(^|\.)google\./, "google"], [/(^|\.)bing\.com$/, "bing"], [/(^|\.)yandex\./, "yandex"], [/duckduckgo\.com$/, "duckduckgo"],
+      [/(linkedin\.com|lnkd\.in)$/, "linkedin"], [/facebook\.com$/, "facebook"], [/instagram\.com$/, "instagram"],
+      [/(^|\.)t\.me$|telegram/, "telegram"], [/medium\.com$/, "medium"], [/quora\.com$/, "quora"]];
+    for (var i = 0; i < m.length; i++) if (m[i][0].test(h)) return m[i][1];
+    return h.slice(0, 30);
+  }
   try {
     var qs = new URLSearchParams(location.search);
-    SRC = (qs.get("from") || qs.get("utm_source") || "").slice(0, 60);
-    if (SRC) { try { sessionStorage.setItem("tlnt_src", SRC); } catch (e) {} }
-    else { try { SRC = sessionStorage.getItem("tlnt_src") || ""; } catch (e) {} }
+    var explicit = (qs.get("from") || qs.get("utm_source") || "").slice(0, 60);
+    if (explicit) { try { sessionStorage.setItem("tlnt_src", explicit); } catch (e) {} }
+    else { try { explicit = sessionStorage.getItem("tlnt_src") || ""; } catch (e) {} }
+    var ft = null;
+    try { ft = JSON.parse(localStorage.getItem("tlnt_ft") || "null"); } catch (e) {}
+    if (!ft || !ft.s || (Date.now() - ft.t) > 90 * 864e5) {
+      var rh = ""; try { rh = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+      if (rh && /(^|\.)tlnt\.ae$/.test(rh)) rh = "";
+      ft = { s: explicit ? srcName(explicit) : (rh ? srcName(rh) : "direct"), p: location.pathname.slice(0, 80), t: Date.now() };
+      try { localStorage.setItem("tlnt_ft", JSON.stringify(ft)); } catch (e) {}
+    }
+    SRC = explicit || ft.s; LAND = ft.p;
   } catch (e) {}
 
   // ---- Google click id (gclid/gbraid/wbraid) capture - for offline conversion import ----
@@ -71,11 +91,11 @@
       } catch (e) {}
     }
   } catch (e) {}
-  try { window.TLNT_GCLID = GCLID; window.TLNT_SRC = SRC; } catch (e) {}
+  try { window.TLNT_GCLID = GCLID; window.TLNT_SRC = SRC; window.TLNT_LAND = LAND; } catch (e) {}
 
   // one "visit" ping per source per session, so seeded visits are logged even без клика
   try {
-    if (SRC) {
+    if (SRC && SRC === (sessionStorage.getItem("tlnt_src") || "")) {   // only explicit campaign links, as before
       var vkey = "tlnt_vis_" + SRC;
       if (!sessionStorage.getItem(vkey)) {
         sessionStorage.setItem(vkey, "1");
@@ -152,7 +172,7 @@
         e.preventDefault();
         var b = document.getElementById("tlnt-lb");
         b.disabled = true; b.textContent = LT("Отправляем…", "Sending…");
-        var payload = JSON.stringify({ name: lf.lname.value, position: lf.lpos.value, contact: lf.lcontact.value, message: "страница: " + location.pathname, from: SRC, gclid: GCLID });
+        var payload = JSON.stringify({ name: lf.lname.value, position: lf.lpos.value, contact: lf.lcontact.value, message: "страница: " + location.pathname + (LAND && LAND !== location.pathname ? "; первый вход: " + LAND : ""), from: SRC, gclid: GCLID });
         fetch(WORKER, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload })
           .then(function (r) { return r.json(); })
           .then(function (d) { if (!d || !d.ok) throw 0; lf.style.display = "none"; document.getElementById("tlnt-ok").style.display = "block"; })
@@ -376,6 +396,12 @@
             }
           } catch (er) {}
         }
+        try {   // the source rides in the prefilled text, so the chat in MOST shows where the client came from
+          if (SRC && SRC !== "direct") {
+            var wu = new URL(a.href), wt = wu.searchParams.get("text") || "";
+            if (wt.indexOf("(ref:") < 0) { wu.searchParams.set("text", wt + " (ref: " + SRC + " " + LAND + ")"); a.href = wu.toString(); }
+          }
+        } catch (er) {}
         track("whatsapp");
       }
       else if (h.indexOf("t.me") > -1 || h.indexOf("telegram.me") > -1) track("telegram");
